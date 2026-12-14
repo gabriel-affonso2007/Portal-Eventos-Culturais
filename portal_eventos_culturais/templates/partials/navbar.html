@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-cultura">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{% url 'eventos:home' %}">Conecta Cultura</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" href="{% url 'eventos:lista_eventos' %}">Eventos</a>
+      </div>
+      <div class="navbar-nav align-items-lg-center">
+        {% if user.is_authenticated %}
+          <a class="nav-link" href="{% url 'eventos:minhas_inscricoes' %}">Minhas inscrições</a>
+          {% if perms.eventos.view_evento %}<a class="nav-link" href="{% url 'eventos:painel' %}">Painel</a>{% endif %}
+          <span class="navbar-text me-lg-3">Olá, {{ user.username }}</span>
+          <form method="post" action="{% url 'eventos:logout' %}">{% csrf_token %}<button class="btn btn-outline-light btn-sm">Sair</button></form>
+        {% else %}
+          <a class="nav-link" href="{% url 'eventos:login' %}">Entrar</a>
+          <a class="btn btn-light btn-sm ms-lg-2" href="{% url 'eventos:cadastro' %}">Criar conta</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>

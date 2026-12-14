@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ evento.titulo }} | Conecta Cultura{% endblock %}
+{% block content %}
+<a href="{% url 'eventos:lista_eventos' %}" class="text-decoration-none">← Voltar aos eventos</a>
+<div class="row g-4 mt-2">
+<div class="col-lg-5">{% if evento.imagem %}<img src="{{ evento.imagem.url }}" class="img-fluid rounded-4 w-100" alt="{{ evento.titulo }}">{% else %}<div class="event-placeholder detail-placeholder">✦</div>{% endif %}</div>
+<div class="col-lg-7"><span class="eyebrow">{{ evento.categoria }}</span><h1 class="fw-bold">{{ evento.titulo }}</h1><p class="lead">{{ evento.descricao }}</p><span class="badge text-bg-success">{{ evento.get_status_display }}</span></div>
+</div>
+<h2 class="fw-bold mt-5">Sessões disponíveis</h2>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Data</th><th>Horário</th><th>Local</th><th>Vagas</th><th></th></tr></thead><tbody>
+{% for sessao in evento.sessoes.all %}
+<tr><td>{{ sessao.data|date:"d/m/Y" }}</td><td>{{ sessao.horario|time:"H:i" }}</td><td>{{ sessao.local }}</td><td>{{ sessao.vagas }}</td><td>
+{% if sessao.status == "aberta" %}
+<form method="post" action="{% url 'eventos:inscrever' sessao.pk %}">{% csrf_token %}<button class="btn btn-cultura btn-sm">Inscrever-se</button></form>
+{% else %}<span class="text-secondary">{{ sessao.get_status_display }}</span>{% endif %}
+</td></tr>
+{% empty %}<tr><td colspan="5">Este evento ainda não possui sessões.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

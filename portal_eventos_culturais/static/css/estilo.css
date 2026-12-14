@@ -1,0 +1,18 @@
+:root { --ink: #20223a; --purple: #5541a5; --cream: #f6f4fb; }
+body { color: var(--ink); background: #fcfbfe; min-height: 100vh; }
+.navbar-cultura { background: #292044; }
+.hero { background: linear-gradient(120deg, #eee9ff, #f8eafa); color: #292044; }
+.hero .lead { max-width: 600px; }
+.eyebrow { color: #745fc2; font-size: .75rem; letter-spacing: .13em; font-weight: 800; }
+.btn-cultura { background: var(--purple); color: white; border-color: var(--purple); }
+.btn-cultura:hover { background: #423282; color: white; }
+.event-card { border: 0; border-radius: 1rem; overflow: hidden; box-shadow: 0 8px 28px #29204412; }
+.event-image { height: 190px; object-fit: cover; }
+.event-placeholder { height: 190px; display: grid; place-items: center; color: #fff; font-size: 4rem; background: linear-gradient(135deg, #7763c5, #d58db9); }
+.detail-placeholder { height: 320px; border-radius: 1rem; }
+.form-card { max-width: 560px; background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 8px 30px #29204412; }
+.form-card input, .form-card select, .form-card textarea { display: block; width: 100%; padding: .55rem; border: 1px solid #d8d3e5; border-radius: .5rem; margin-top: .25rem; }
+.form-card label { font-weight: 600; }
+.form-card .helptext, .form-card ul { color: #6c6878; font-size: .85rem; }
+.empty-state { padding: 2rem; border-radius: 1rem; background: var(--cream); }
+.footer-cultura { color: #716b80; background: #f0edf6; }

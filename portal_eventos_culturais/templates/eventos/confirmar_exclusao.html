@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Excluir evento{% endblock %}
+{% block content %}
+<div class="form-card mx-auto"><h1 class="fw-bold">Confirmar exclusão</h1><p>Tem certeza de que deseja excluir <strong>{{ evento.titulo }}</strong>?</p><form method="post">{% csrf_token %}<button class="btn btn-danger">Sim, excluir</button> <a class="btn btn-outline-secondary" href="{% url 'eventos:painel' %}">Cancelar</a></form></div>
+{% endblock %}

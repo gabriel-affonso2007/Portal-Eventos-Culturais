@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<div class="form-card mx-auto"><h1 class="fw-bold mb-3">{{ titulo }}</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn btn-cultura">Salvar</button> <a class="btn btn-outline-secondary" href="{% url 'eventos:painel' %}">Cancelar</a></form></div>
+{% endblock %}

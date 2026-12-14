@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Eventos | Conecta Cultura{% endblock %}
+{% block content %}
+<h1 class="fw-bold mb-3">Todos os eventos</h1>
+<form method="get" class="row g-2 mb-4"><div class="col-sm-8"><input class="form-control" name="categoria" value="{{ categoria }}" placeholder="Filtrar por categoria"></div><div class="col-sm-auto"><button class="btn btn-cultura">Filtrar</button></div></form>
+<div class="row g-4">
+{% for evento in eventos %}
+<div class="col-md-4"><div class="card h-100 event-card">
+{% if evento.imagem %}<img src="{{ evento.imagem.url }}" class="card-img-top event-image" alt="{{ evento.titulo }}">{% else %}<div class="event-placeholder">✦</div>{% endif %}
+<div class="card-body"><span class="badge text-bg-light">{{ evento.categoria }}</span><h5 class="mt-2">{{ evento.titulo }}</h5><p>{{ evento.descricao|truncatewords:20 }}</p><a class="btn btn-outline-dark" href="{% url 'eventos:detalhe_evento' evento.pk %}">Saiba mais</a></div></div></div>
+{% empty %}<p>Nenhum evento encontrado.</p>{% endfor %}
+</div>
+{% endblock %}

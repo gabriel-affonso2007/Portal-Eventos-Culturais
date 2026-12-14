@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Minhas inscrições{% endblock %}
+{% block content %}
+<h1 class="fw-bold mb-4">Minhas inscrições</h1>
+<div class="row g-3">{% for inscricao in inscricoes %}
+<div class="col-md-6"><div class="card p-3"><h5>{{ inscricao.sessao.evento.titulo }}</h5><p class="mb-1">{{ inscricao.sessao.data|date:"d/m/Y" }} às {{ inscricao.sessao.horario|time:"H:i" }}</p><p class="text-secondary mb-0">{{ inscricao.sessao.local }} · {{ inscricao.get_status_display }}</p></div></div>
+{% empty %}<div class="col-12"><div class="empty-state">Você ainda não possui inscrições. <a href="{% url 'eventos:lista_eventos' %}">Explore os eventos</a>.</div></div>{% endfor %}</div>
+{% endblock %}
